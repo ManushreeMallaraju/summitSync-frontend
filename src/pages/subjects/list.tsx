@@ -1,11 +1,11 @@
 import React, {useState, useMemo} from 'react'
 import {ListView} from "@/components/refine-ui/views/list-view.tsx";
 import {Breadcrumb} from "@/components/refine-ui/layout/breadcrumb.tsx";
-import {Badge, Search} from "lucide-react";
+import {Search} from "lucide-react";
 import {Input} from "@/components/ui/input.tsx";
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select.tsx";
 import {DEPARTMENT_OPTIONS} from "@/constants";
-import {CreateButton} from "@/components/refine-ui/buttons/create.tsx";
+import {Badge} from "@/components/ui/badge.tsx";
 import {useTable} from "@refinedev/react-table";
 import {Subject} from "@/types";
 import {DataTable} from "@/components/refine-ui/data-table/data-table.tsx";
@@ -50,7 +50,7 @@ const SubjectsList = () => {
                 accessorKey:'department',
                 size: 150,
                 header: () => <p className="column-title">Department</p>,
-                cell: ({getValue}) => <span variant="secondary">{getValue() as string}</span>
+                cell: ({getValue}) => <Badge variant="secondary">{getValue<string>()}</Badge>
             },
             {
                 id: 'description',
@@ -115,8 +115,6 @@ const SubjectsList = () => {
                                     ))}
                                 </SelectContent>
                             </Select>
-
-                            <CreateButton />
                         </div>
                     </div>
 

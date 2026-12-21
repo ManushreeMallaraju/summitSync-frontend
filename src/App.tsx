@@ -26,7 +26,6 @@ import "./App.css";
 import Dashboard from "@/pages/dashboard.tsx";
 import {Home, Mountain} from "lucide-react";
 import SubjectsList from "@/pages/subjects/list.tsx";
-import TrailsCreate from "@/pages/subjects/create.tsx";
 import {dataProvider} from "@/providers/data.ts";
 
 
@@ -54,7 +53,6 @@ function App() {
                 {
                   name: 'subjects',
                   list: '/subjects',
-                  create: '/subjects/create',
                   meta: { label: 'Subjects', icon: <Mountain />}
                 }
               ]}
@@ -68,7 +66,6 @@ function App() {
                   <Route path="/" element={ <Dashboard/>} />
                   <Route path="subjects" >
                     <Route index element={<SubjectsList />} />
-                    <Route path="create" element={<TrailsCreate />} />
                   </Route>
                 </Route>
               </Routes>

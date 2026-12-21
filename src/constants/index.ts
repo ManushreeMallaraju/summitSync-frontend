@@ -1,7 +1,8 @@
 export const DEPARTMENTS=  [
-    'CS',
-    'Math',
-    'English'
+    'Computer Science',
+    'Mathematics',
+    'English',
+    'Business Administration'
 ];
 
 export const DEPARTMENT_OPTIONS = DEPARTMENTS.map((dept) => ({
